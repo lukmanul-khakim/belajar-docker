@@ -19,9 +19,9 @@ services:
     container_name: bd-postgres
     restart: unless-stopped
     environment:
-       database_name: belajar_docker
-       database_user: bd_lukman
-       database_password: P@ssw0rd
+       POSTGRES_DB: ${POSTGRES_DB}
+       POSTGRES_USER: ${POSTGRES_USER}
+       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
     volumes:
        - postgres_data:/var/lib/postgresql/data
 
