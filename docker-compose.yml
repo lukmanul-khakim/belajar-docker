@@ -2,7 +2,9 @@ name: belajar-docker
 
 services:
   nginx:
-    image: nginx-gua:v2
+    build:
+      context: ./nginx
+      dockerfile: Dockerfile
     container_name: bd-nginx
     restart: unless-stopped
     ports: 
