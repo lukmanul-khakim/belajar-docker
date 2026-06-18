@@ -1,0 +1,29 @@
+name: belajar-docker
+
+services:
+  nginx:
+    image: nginx-gua:v2
+    container_name: bd-nginx
+    restart: unless-stopped
+    ports: 
+      - 8081:80
+
+  hello:
+    build:
+      context: ./hello
+      dockerfile: Dockerfile
+    container_name: bd-hello
+
+  db:
+    image: postgres:16-alpine
+    container_name: bd-postgres
+    restart: unless-stopped
+    environment:
+       database_name: belajar_docker
+       database_user: bd_lukman
+       database_password: P@ssw0rd
+    volumes:
+       - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
